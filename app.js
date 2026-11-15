@@ -724,3 +724,108 @@ setTimeout(() => {
   showScreen("result");
 }, 5000);
 }
+
+
+
+// ==========================================
+// ESCUELA DE MANEJO PARTNERS
+// IMPRESIÓN Y GUARDADO EN PDF
+// ==========================================
+
+// Función para imprimir una pantalla específica
+
+function imprimirDocumento(tipo) {
+
+    // Limpiar cualquier impresión anterior
+    document.body.classList.remove(
+        "print-balotario",
+        "print-resultados"
+    );
+
+    if (tipo === "balotario") {
+
+        const pantalla = document.getElementById("readingScreen");
+
+        if (!pantalla || pantalla.classList.contains("hidden")) {
+            alert("Primero debes abrir el balotario.");
+            return;
+        }
+
+        document.body.classList.add("print-balotario");
+
+    } else if (tipo === "resultados") {
+
+        const pantalla = document.getElementById("resultScreen");
+
+        if (!pantalla || pantalla.classList.contains("hidden")) {
+            alert("Primero debes finalizar el simulacro.");
+            return;
+        }
+
+        document.body.classList.add("print-resultados");
+
+    } else {
+        return;
+    }
+
+    // Abrir la ventana de impresión del navegador
+    window.print();
+}
+
+
+// ==========================================
+// BOTONES DEL BALOTARIO
+// ==========================================
+
+// Imprimir balotario
+document.getElementById("printReadingButton")
+    .addEventListener("click", function () {
+
+        imprimirDocumento("balotario");
+
+    });
+
+
+// Guardar balotario como PDF
+document.getElementById("pdfReadingButton")
+    .addEventListener("click", function () {
+
+        imprimirDocumento("balotario");
+
+    });
+
+
+// ==========================================
+// BOTONES DE RESULTADOS
+// ==========================================
+
+// Imprimir resultados
+document.getElementById("printResultButton")
+    .addEventListener("click", function () {
+
+        imprimirDocumento("resultados");
+
+    });
+
+
+// Guardar resultados como PDF
+document.getElementById("pdfResultButton")
+    .addEventListener("click", function () {
+
+        imprimirDocumento("resultados");
+
+    });
+
+
+// ==========================================
+// RESTABLECER LA PÁGINA DESPUÉS DE IMPRIMIR
+// ==========================================
+
+window.addEventListener("afterprint", function () {
+
+    document.body.classList.remove(
+        "print-balotario",
+        "print-resultados"
+    );
+
+});
