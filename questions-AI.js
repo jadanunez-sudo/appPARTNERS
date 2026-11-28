@@ -1,5 +1,15 @@
-/* Banco extraído del balotario PDF adjunto: Clase A - Categoría I. */
-const QUESTIONS = [
+
+/* =========================================
+   ESCUELA DE MANEJO PARTNERS
+   BALOTARIO CATEGORÍA A-I
+   ARCHIVO: questions-AI.js
+========================================= */
+
+window.QUESTION_BANKS =
+    window.QUESTION_BANKS || {};
+
+window.QUESTION_BANKS.AI = [
+
   {
     "id": 1,
     "question": "Está permitido en la vía:",
@@ -1949,7 +1959,7 @@ const QUESTIONS = [
   },
   {
     "id": 172,
-    "question": "La faculta y autoriza la circulación del vehículo por la vía pública, identifica el bien, y, por ende, al titular responsable de las acciones que deriven de su propiedad.",
+    "question": "La__________ faculta y autoriza la circulación del vehículo por la vía pública, identifica el bien, y, por ende, al titular responsable de las acciones que deriven de su propiedad.",
     "options": [
       "Tarjeta de identificación vehicular.",
       "Municipalidad provincial.",
