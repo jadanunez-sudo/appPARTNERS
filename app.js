@@ -12,11 +12,6 @@
 // 1. CONFIGURACIÓN GENERAL
 // ================================================
 
-// Credenciales de demostración.
-// No constituyen un sistema de seguridad real.
-const USERNAME = "partners";
-const PASSWORD = "20141010";
-
 // Configuración del examen
 const EXAM_SIZE = 40;
 const EXAM_SECONDS = 40 * 60;
@@ -218,48 +213,20 @@ function showScreen(name) {
         behavior: "auto"
     });
 }
-
 // ================================================
-// 7. INICIAR SESIÓN
+// 7. ACCESO DIRECTO SIN USUARIO NI CONTRASEÑA
 // ================================================
 
+const loginForm = document.getElementById("loginForm");
 
-// ==========================================
-// INICIAR SESIÓN
-// ACEPTAR MAYÚSCULAS Y MINÚSCULAS
-// ==========================================
-
-document.getElementById("loginForm").addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    const username = document.getElementById("username")
-        .value.trim().toLowerCase();
-
-    const password = document.getElementById("password").value;
-
-    const error = document.getElementById("loginError");
-
-    if (username === USERNAME && password === PASSWORD) {
-
-        error.textContent = "";
-
-        document.getElementById("loginForm").reset();
-
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
         showScreen("dashboard");
-
-    } else {
-
-        error.textContent =
-            "Usuario o contraseña incorrectos. Inténtalo nuevamente.";
-
-    }
-
-});
-
-
+    });
+}
 // ================================================
-// 8. CERRAR SESIÓN
+// 8. REGRESAR AL MENÚ PRINCIPAL
 // ================================================
 
 function stopTimer() {
@@ -278,19 +245,22 @@ function logout() {
     currentIndex = 0;
     submitted = false;
 
-    showScreen("login");
+    showScreen("dashboard");
 }
 
-getElement("logoutButton").addEventListener(
-    "click",
-    logout
-);
+const logoutButton = getElement("logoutButton");
 
-getElement("logoutResultButton").addEventListener(
-    "click",
-    logout
-);
+if (logoutButton) {
+    logoutButton.textContent = "Inicio";
+    logoutButton.addEventListener("click", logout);
+}
 
+const logoutResultButton = getElement("logoutResultButton");
+
+if (logoutResultButton) {
+    logoutResultButton.textContent = "Inicio";
+    logoutResultButton.addEventListener("click", logout);
+}
 // ================================================
 // 9. BOTONES DEL PANEL PRINCIPAL
 // ================================================
@@ -1790,7 +1760,7 @@ CATEGORIES.forEach(category => {
     );
 });
 
-showScreen("login");
+showScreen("dashboard");
 
 // ================================================
 // FIN DE app.js
